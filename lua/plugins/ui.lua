@@ -7,9 +7,9 @@ return {
         priority = 1000,
         config = function()
 	        require("rose-pine").setup({
-                cursorline = true, 
+                cursorline = true,
                 variant = "auto",
-                dark_variant = "moon"
+                dark_variant = "main"
             })
             -- load color scheme
 	        vim.cmd("colorscheme rose-pine")
@@ -30,30 +30,58 @@ return {
         	"lewis6991/gitsigns.nvim", -- OPTIONAL: for git status
         	"nvim-tree/nvim-web-devicons", -- OPTIONAL: for file icons
         },
-        init = function() vim.g.barbar_auto_setup = false end,
+        init = function()
+			vim.g.barbar_auto_setup = false
+		end,
+		event = { "VeryLazy" },
+		keys = {
+			{ "<A-H>", "<CMD>BufferPrevious<CR>",  		mode = { "n" }, desc = "Move Buffer Previous"},
+			{ "<A-L>", "<CMD>BufferPrevious<CR>", 		mode = { "n" }, desc = "Move Buffer Next"},
+			{ "<A-<>", "<CMD>BufferMovePrevious<CR>", 	mode = { "n" }, desc = "cursor Move Previous"},
+			{ "<A->>", "<CMD>BufferMoveNext<CR>", 		mode = { "n" }, desc = "cursor Move next"},
+			-- unuseful when your terminal using the same hotkeys
+			{ "<A-1>", "<CMD>BufferGoto 1<CR>", 		mode = { "n" }, desc = "Goto 1st Buffer"},
+			{ "<A-2>", "<CMD>BufferGoto 2<CR>", 		mode = { "n" }, desc = "Goto 2nd Buffer"},
+			{ "<A-3>", "<CMD>BufferGoto 3<CR>", 		mode = { "n" }, desc = "Goto 3rd Buffer"},
+			{ "<A-4>", "<CMD>BufferGoto 4<CR>", 		mode = { "n" }, desc = "Goto 4rd Buffer"},
+			{ "<A-5>", "<CMD>BufferGoto 5<CR>", 		mode = { "n" }, desc = "Goto 5rd Buffer"},
+			{ "<A-6>", "<CMD>BufferGoto 6<CR>", 		mode = { "n" }, desc = "Goto 6rd Buffer"},
+			{ "<A-c>", "<CMD>BufferClose<CR>", 			mode = { "n" }, desc = "Close Buffer"},
+		},
         opts = {
-        -- lazy.nvim will automatically call setup for you. put your options here, 
-	    -- anything missing will use the default:
-            animation = true,
-        -- insert_at_start = true,
-        -- …etc.
+        	-- lazy.nvim will automatically call setup for you. put your options here, 
+	    	-- anything missing will use the default
+            animation = false,
+        	insert_at_start = false,
+			auto_hide = 1,
+			sidebar_filetypes = {
+				NvimTree = true, -- use the default value
+			}
         },
         version = '^1.0.0' -- optional: only update when a new 1.x version is released
-    },	
+    },
     ----- noice.nvim -----
     {
-        
         "folke/noice.nvim",
         event = "VeryLazy",
         dependencies = {
             "MunifTanjim/nui.nvim",
             "rcarriga/nvim-notify",
         },
+		keys = {
+			{ "<leader>N", "<CMD>Noice<CR>", desc = "Open Noice"},
+		},
         opts = {
 	        presets = {
-                command_palette = true
+				botton_search = false,
+                command_palette = true,
+				lsp_doc_border = true
   	        },
-        }, 
+			routes = {
+				-- Hide written message
+				{ filter = { event = "msg_show", kind = "", }, opts = { skip = true } }
+			}
+        },
     },
 	----- file tree -----
     {
@@ -72,38 +100,34 @@ return {
 		"HiPhish/rainbow-delimiters.nvim",
 		lazy = false,
 		main = "rainbow-delimiters.setup",
-		opts = { }
-		-- config = function()
-		-- 	require("rainbow-delimiters.setup").setup {
-    	-- 		strategy = {
-        -- 			[''] = "rainbow-delimiters.strategy.global",
-        -- 			['c'] = "rainbow-delimiters.strategy.global",
-        -- 			['cpp'] = "rainbow-delimiters.strategy.global",
-		-- 			-- ...
-    	-- 		},
-    	-- 		query = {
-		-- 			[''] = "rainbow-delimiters",
-		-- 			['c'] = "rainbow-delimiters",
-		-- 			['cpp'] = "rainbow-delimiters",
-        -- 			-- ...
-        -- 			-- ...
-        -- 			-- ...
-    	-- 		},
-		-- 		priority = {
-		-- 			[''] = 110,
-		-- 		},
-    	-- 		highlight = {	
-        -- 			-- 'RainbowDelimiterRed',
-        -- 			"RainbowDelimiterYellow",
-        -- 			"RainbowDelimiterBlue",
-        -- 			"RainbowDelimiterOrange",
-        -- 			-- 'RainbowDelimiterGreen",
-        -- 			"RainbowDelimiterViolet",
-        -- 			-- 'RainbowDelimiterCyan',
-        -- 			-- ...
-    	-- 		},
-		-- 	}
-		-- end
+		opts = { },
+		config = function()
+			require("rainbow-delimiters.setup").setup {
+    			strategy = {
+        			[''] = "rainbow-delimiters.strategy.global",
+					-- ...
+    			},
+    			query = {
+					[''] = "rainbow-delimiters",
+        			-- ...
+        			-- ...
+        			-- ...
+    			},
+				priority = {
+					[''] = 110,
+				},
+    			highlight = {
+        			-- 'RainbowDelimiterRed',
+        			"RainbowDelimiterYellow",
+        			"RainbowDelimiterBlue",
+        			"RainbowDelimiterOrange",
+        			-- 'RainbowDelimiterGreen",
+        			"RainbowDelimiterViolet",
+        			-- 'RainbowDelimiterCyan',
+        			-- ...
+    			},
+			}
+		end
 	},
 	{
     	"windwp/nvim-autopairs",

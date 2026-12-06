@@ -6,12 +6,12 @@ return {
       "neovim/nvim-lspconfig",
     },
     opts = {
-      ensure_installed = {
-        "bashls",
-        "neocmake",
-        "lua_ls",
-        "ts_ls",
-      },
+      	ensure_installed = {
+        	"bashls",
+        	"neocmake",
+        	"lua_ls",
+        	"ts_ls",
+		},
       automatic_enable = true, -- 自动启用已安装的服务器（默认即为 true）
     },
     init = function()
