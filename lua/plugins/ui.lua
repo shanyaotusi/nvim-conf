@@ -21,7 +21,36 @@ return {
         dependencies = {
             "nvim-tree/nvim-web-devicons"
         },
-        opts = { }
+        opts = {
+		},
+		config = function()
+			-- load lualine
+			require('lualine').setup {
+				options = {
+					always_divide_middle = true,
+					always_show_tabline = true,
+					globalstatus = false,
+					component_separators = { left = '', right = ''},
+					section_separators = { left = '', right = ''},
+				  },
+				sections = {
+					lualine_a = {'mode'},
+					lualine_b = {'branch', 'diff'},
+					lualine_c = {'diagnostics'},
+					lualine_x = {'searchsount', 'selectioncount','progress','filesize'},
+					lualine_y = {'location', 'encoding', 'fileformat'},
+					lualine_z = {'filetype'},
+				},
+				inactive_sections = {
+					lualine_a = {},
+					lualine_b = {},
+					lualine_c = {},
+					lualine_x = {},
+					lualine_y = {'filename'},
+					lualine_z = {'filetype'}
+				}
+			}
+		end
     },
     ----- barbar ------
     {
@@ -36,9 +65,9 @@ return {
 		event = { "VeryLazy" },
 		keys = {
 			{ "<A-H>", "<CMD>BufferPrevious<CR>",  		mode = { "n" }, desc = "Move Buffer Previous"},
-			{ "<A-L>", "<CMD>BufferNext<CR>", 		mode = { "n" }, desc = "Move Buffer Next"},
-			{ "<A-<>", "<CMD>BufferMovePrevious<CR>", 	mode = { "n" }, desc = "cursor Move Previous"},
-			{ "<A->>", "<CMD>BufferMoveNext<CR>", 		mode = { "n" }, desc = "cursor Move next"},
+			{ "<A-L>", "<CMD>BufferNext<CR>", 			mode = { "n" }, desc = "Move Buffer Next"},
+			{ "<A-,>", "<CMD>BufferMovePrevious<CR>", 	mode = { "n" }, desc = "cursor Move Previous"},
+			{ "<A-.>", "<CMD>BufferMoveNext<CR>", 		mode = { "n" }, desc = "cursor Move next"},
 
 			{ "<A-1>", "<CMD>BufferGoto 1<CR>", 		mode = { "n" }, desc = "Goto 1st Buffer"},
 			{ "<A-2>", "<CMD>BufferGoto 2<CR>", 		mode = { "n" }, desc = "Goto 2nd Buffer"},
@@ -46,7 +75,7 @@ return {
 			{ "<A-4>", "<CMD>BufferGoto 4<CR>", 		mode = { "n" }, desc = "Goto 4rd Buffer"},
 			{ "<A-5>", "<CMD>BufferGoto 5<CR>", 		mode = { "n" }, desc = "Goto 5rd Buffer"},
 			{ "<A-6>", "<CMD>BufferGoto 6<CR>", 		mode = { "n" }, desc = "Goto 6rd Buffer"},
-			
+
 			{ "<A-c>", "<CMD>BufferClose<CR>", 			mode = { "n" }, desc = "Close Buffer"},
 		},
         opts = {
@@ -54,7 +83,7 @@ return {
 	    	-- anything missing will use the default
             animation = false,
         	insert_at_start = false,
-			auto_hide = 1,
+			auto_hide = 0,
 			sidebar_filetypes = {
 				NvimTree = true, -- use the default value
 			}

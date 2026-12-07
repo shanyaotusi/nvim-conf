@@ -16,8 +16,8 @@ Leader 键：`<Space>`
 |--------|------|------|
 | `<A-H>` | n | 上一个 buffer |
 | `<A-L>` | n | 下一个 buffer |
-| `<A-<>` | n | 向左移动 buffer |
-| `<A->>` | n | 向右移动 buffer |
+| `<A-,>` | n | 向左移动 buffer |
+| `<A-.>` | n | 向右移动 buffer |
 | `<A-1>` ~ `<A-6>` | n | 跳转到第 1–6 个 buffer |
 | `<A-c>` | n | 关闭当前 buffer |
 
