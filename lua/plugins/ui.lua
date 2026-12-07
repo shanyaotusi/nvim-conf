@@ -36,16 +36,17 @@ return {
 		event = { "VeryLazy" },
 		keys = {
 			{ "<A-H>", "<CMD>BufferPrevious<CR>",  		mode = { "n" }, desc = "Move Buffer Previous"},
-			{ "<A-L>", "<CMD>BufferPrevious<CR>", 		mode = { "n" }, desc = "Move Buffer Next"},
+			{ "<A-L>", "<CMD>BufferNext<CR>", 		mode = { "n" }, desc = "Move Buffer Next"},
 			{ "<A-<>", "<CMD>BufferMovePrevious<CR>", 	mode = { "n" }, desc = "cursor Move Previous"},
 			{ "<A->>", "<CMD>BufferMoveNext<CR>", 		mode = { "n" }, desc = "cursor Move next"},
-			-- unuseful when your terminal using the same hotkeys
+
 			{ "<A-1>", "<CMD>BufferGoto 1<CR>", 		mode = { "n" }, desc = "Goto 1st Buffer"},
 			{ "<A-2>", "<CMD>BufferGoto 2<CR>", 		mode = { "n" }, desc = "Goto 2nd Buffer"},
 			{ "<A-3>", "<CMD>BufferGoto 3<CR>", 		mode = { "n" }, desc = "Goto 3rd Buffer"},
 			{ "<A-4>", "<CMD>BufferGoto 4<CR>", 		mode = { "n" }, desc = "Goto 4rd Buffer"},
 			{ "<A-5>", "<CMD>BufferGoto 5<CR>", 		mode = { "n" }, desc = "Goto 5rd Buffer"},
 			{ "<A-6>", "<CMD>BufferGoto 6<CR>", 		mode = { "n" }, desc = "Goto 6rd Buffer"},
+			
 			{ "<A-c>", "<CMD>BufferClose<CR>", 			mode = { "n" }, desc = "Close Buffer"},
 		},
         opts = {
