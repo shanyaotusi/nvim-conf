@@ -31,23 +31,28 @@ return {
 					always_show_tabline = true,
 					globalstatus = false,
 					component_separators = { left = '', right = ''},
-					section_separators = { left = '', right = ''},
+					section_separators = { left = ' ', right = ' '},
 				  },
 				sections = {
 					lualine_a = {'mode'},
-					lualine_b = {'branch', 'diff'},
+					lualine_b = {{'branch', icon = ''}, 'diff'},
 					lualine_c = {'diagnostics'},
-					lualine_x = {'searchsount', 'selectioncount','progress','filesize'},
-					lualine_y = {'location', 'encoding', 'fileformat'},
-					lualine_z = {'filetype'},
+					lualine_x = {{'searchsount', max_count = 99, timeout = 500}, 'selectioncount','progress'},
+					lualine_y =
+					{
+						{'location'},
+						{'encoding'},
+						{'fileformat', symbols = { unix = 'LF', dos = 'CRLF', mac = 'CR' }}
+					},
+					lualine_z = {{'datetime', style = 'iso'}},
 				},
 				inactive_sections = {
 					lualine_a = {},
 					lualine_b = {},
 					lualine_c = {},
 					lualine_x = {},
-					lualine_y = {'filename'},
-					lualine_z = {'filetype'}
+					lualine_y = {'filetype'},
+					lualine_z = {'filename'},
 				}
 			}
 		end
