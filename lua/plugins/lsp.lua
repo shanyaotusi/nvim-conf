@@ -22,7 +22,7 @@ return {
           "--header-insertion=never", -- 关闭自动插入头文件
         },
       })
-      vim.lsp.enable("clangd") -- 使用系统自带的 clangd
+      vim.lsp.enable("clangd") -- 系统自带的 clangd
     end,
   },
 }
