@@ -2,17 +2,38 @@ return {
   {
     "mason-org/mason-lspconfig.nvim",
     dependencies = {
-      { "mason-org/mason.nvim", opts = {} },
+      {
+        "mason-org/mason.nvim",
+        opts = {
+          -- 非 LSP 工具（格式化器等）也统一由 Mason 安装管理
+          ensure_installed = {
+            "clang-format", -- c/cpp
+            "cmakelang",    -- cmake: cmake-format / cmake-lint
+            "ruff",         -- python
+            "shfmt",        -- bash
+            "stylua",       -- lua
+          },
+        },
+      },
       "neovim/nvim-lspconfig",
     },
     opts = {
-      	ensure_installed = {
-        	"bashls",
-        	"neocmake",
-        	"lua_ls",
-        	"ts_ls",
-		},
-      automatic_enable = true, -- 自动启用已安装的服务器（默认即为 true）
+      -- c/cpp/make/cmake/python/bash/lua
+      ensure_installed = {
+        "clangd",  -- c / cpp
+        "neocmake", -- cmake（neocmakelsp）
+        "pylsp",   -- python
+        "bashls",  -- bash
+        "lua_ls",  -- lua
+      },
+      -- 自动启用这些 LSP
+      automatic_enable = {
+        "clangd",
+        "neocmake",
+        "pylsp",
+        "bashls",
+        "lua_ls",
+      },
     },
     init = function()
       vim.lsp.config("clangd", {
@@ -22,7 +43,6 @@ return {
           "--header-insertion=never", -- 关闭自动插入头文件
         },
       })
-      vim.lsp.enable("clangd") -- 系统自带的 clangd
     end,
   },
 }

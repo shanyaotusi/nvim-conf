@@ -14,15 +14,13 @@ return {
         "cpp",
         "make",
         "cmake",
-        -- "javascript",
-        -- "typescript",
-        -- "python",
-        "lua"
+        "python",
+        "bash",
+        "lua",
       }
-      -- main 分支不会自动开启 treesitter 高亮（Lua 由 Neovim 自带的 ftplugin 开启），
-      -- C/C++ 等需要手动启动，否则 rainbow-delimiters 等基于 treesitter 的插件不生效
+      -- 启动treesitter
       vim.api.nvim_create_autocmd("FileType", {
-        pattern = { "c", "cpp", "cuda", "objc", "objcpp", "make", "cmake" },
+        pattern = { "c", "cpp", "make", "cmake", "python", "sh", "bash", "lua" },
         callback = function()
           pcall(vim.treesitter.start)
         end,

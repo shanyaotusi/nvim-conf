@@ -99,7 +99,7 @@ Leader 键：`<Space>`
 
 | 命令 | 功能 |
 |------|------|
-| `:ft` / `:Ft` | 用 clang-format 格式化当前文件 |
+| `:ft` / `:Ft` | 格式化当前文件（clang-format / ruff / shfmt / stylua / cmake-format） |
 | `:ConformInfo` | 查看 formatter 状态 |
 | `:Mason` | Mason 管理界面 |
 | `:Lazy` | Lazy.nvim 管理界面 |
