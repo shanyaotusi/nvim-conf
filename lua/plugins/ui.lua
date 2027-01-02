@@ -46,8 +46,8 @@ return {
                     },
                 },
                 inactive_sections = {
-                    lualine_a = { { "filetype", separator = { left = "", right = "" } } },
-                    lualine_b = { "filename" },
+                    lualine_a = { { "filename", separator = { left = "", right = "" } } },
+                    lualine_b = {},
                     lualine_c = {},
                     lualine_x = {},
                     lualine_y = {},
